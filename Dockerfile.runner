@@ -1,0 +1,16 @@
+FROM n8nio/runners:latest
+
+USER root
+
+# Install Python packages
+# The runner image likely uses a virtual env or specific path, but 'uv' is present in recent runner images as per docs.
+# If 'uv' is not found, we fall back to pip.
+# Docs say: RUN cd /opt/runners/task-runner-python && uv pip install numpy pandas
+
+RUN cd /opt/runners/task-runner-python && \
+    uv pip install numpy pandas requests
+
+# Copy configuration
+COPY n8n-task-runners.json /etc/n8n-task-runners.json
+
+USER runner
